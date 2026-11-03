@@ -94,23 +94,35 @@ class FraudDetectionModel:
 
         try:
             import pandas as pd
+            from ml.feature_engineering import engineer_features, get_feature_columns
 
-            # Create DataFrame from features
+            # Create DataFrame from input features
             df = pd.DataFrame([features])
 
-            # Apply preprocessing pipeline
-            X = self.pipeline.transform(df)
+            # Apply domain-specific feature engineering
+            df_featured = engineer_features(df)
+            feature_cols = get_feature_columns()
+            X = df_featured[feature_cols]
+
+            # Apply fitted preprocessing pipeline
+            X_trans = self.pipeline.transform(X)
 
             # Get prediction and probability
-            prediction = self.model.predict(X)[0]
-            probabilities = self.model.predict_proba(X)[0]
-            fraud_probability = float(probabilities[1])
+            prediction = self.model.predict(X_trans)[0]
+            if hasattr(self.model, "predict_proba"):
+                probabilities = self.model.predict_proba(X_trans)[0]
+                fraud_probability = float(probabilities[1])
+            elif hasattr(self.model, "decision_function"):
+                scores = self.model.decision_function(X_trans)
+                fraud_probability = float(1.0 / (1.0 + np.exp(-scores[0])))
+            else:
+                fraud_probability = float(prediction)
 
             # Determine risk level
             risk_level = self._calculate_risk_level(fraud_probability)
 
             return {
-                "prediction": "FRAUD" if prediction == 1 else "LEGITIMATE",
+                "prediction": "FRAUD" if int(prediction) == 1 else "LEGITIMATE",
                 "fraud_probability": round(fraud_probability, 4),
                 "risk_level": risk_level,
                 "model_version": self.model_metadata.get("version", "1.0"),

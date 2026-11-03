@@ -1,0 +1,8 @@
+{
+  "total_records": 10000,
+  "valid_records": 10000,
+  "invalid_records": 0,
+  "duplicate_records": 0,
+  "missing_value_counts": {},
+  "validation_failures": []
+}

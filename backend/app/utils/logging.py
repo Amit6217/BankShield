@@ -42,6 +42,13 @@ def setup_logging(
         datefmt="%Y-%m-%d %H:%M:%S",
     )
 
+    # Reconfigure stdout/stderr encoding safely on Windows
+    try:
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
     # Console handler
     console_handler = logging.StreamHandler(sys.stdout)
     console_handler.setLevel(level)
