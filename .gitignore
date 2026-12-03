@@ -11,7 +11,7 @@ frontend/node_modules/
 frontend/dist/
 *.tsbuildinfo
 
-# Large raw datasets & local SQLite cache (rebuilt by ETL / Docker Compose)
+# Large raw datasets & local SQLite cache (rebuilt by ETL)
 data/*.parquet
 data/*.csv
 backend/artifacts/transactions.db

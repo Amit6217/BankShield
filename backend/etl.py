@@ -1,7 +1,7 @@
 """End-to-End PaySim ETL Module: Ingest -> Validate -> Transform -> Load.
 
-Supports loading into PostgreSQL (when DATABASE_URL is configured, e.g. via
-Docker Compose) or local SQLite fallback for zero-config execution.
+Supports loading into PostgreSQL (when DATABASE_URL is configured) or local
+SQLite fallback for zero-config execution.
 """
 
 from __future__ import annotations
