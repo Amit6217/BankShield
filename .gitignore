@@ -1,64 +1,22 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
 *.egg-info/
-*.egg
-dist/
-build/
-.eggs/
-
-# Virtual environment
 .venv/
 venv/
-ENV/
-
-# Environment variables
 .env
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
 
-# OS
+# Large raw datasets & local SQLite cache (rebuilt by ETL / Docker Compose)
+data/*.parquet
+data/*.csv
+backend/artifacts/transactions.db
+backend/artifacts/model_bundle.pkl
+
+# OS / Editor
 .DS_Store
 Thumbs.db
-desktop.ini
-
-# Data files - never commit large datasets
-data/raw/*.csv
-data/raw/*.zip
-data/raw/*.gz
-data/processed/*.csv
-data/processed/*.parquet
-
-# ML artifacts - regenerate, don't commit
-ml/artifacts/*.joblib
-ml/artifacts/*.pkl
-ml/artifacts/*.json
-ml/artifacts/plots/
-ml/artifacts/reports/
-
-# Logs
-logs/
-*.log
-
-# Docker
-.docker/
-
-# Pytest
-.pytest_cache/
-htmlcov/
-.coverage
-coverage.xml
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Database
-*.db
-*.sqlite3

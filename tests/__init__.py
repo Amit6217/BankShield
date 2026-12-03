@@ -1,1 +1,0 @@
-"""BankShield test suite."""

@@ -1,1 +1,0 @@
-"""BankShield utility modules."""

@@ -1,56 +1,38 @@
 services:
-  # PostgreSQL Database
-  db:
+  postgres:
     image: postgres:16-alpine
+    container_name: bankshield-postgres
+    restart: unless-stopped
     environment:
-      POSTGRES_DB: bankshield
-      POSTGRES_USER: bankshield
-      POSTGRES_PASSWORD: bankshield_password
+      POSTGRES_USER: ${POSTGRES_USER:-bankshield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bankshield}
+      POSTGRES_DB: ${POSTGRES_DB:-bankshield}
     ports:
       - "5432:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
-      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - bankshield_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U bankshield"]
-      interval: 10s
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bankshield} -d ${POSTGRES_DB:-bankshield}"]
+      interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
 
-  # FastAPI Backend
-  backend:
+  bankshield-app:
     build:
       context: .
       dockerfile: Dockerfile
+    container_name: bankshield-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://bankshield:bankshield_password@db:5432/bankshield
-      USE_SQLITE: "false"
-      API_HOST: "0.0.0.0"
-      API_PORT: "8000"
-      LOG_LEVEL: INFO
-      MODEL_PATH: /app/ml/artifacts/best_model.joblib
-      PIPELINE_PATH: /app/ml/artifacts/preprocessing_pipeline.joblib
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-bankshield}:${POSTGRES_PASSWORD:-bankshield}@postgres:5432/${POSTGRES_DB:-bankshield}
     ports:
       - "8000:8000"
-    depends_on:
-      db:
-        condition: service_healthy
     volumes:
-      - ./ml/artifacts:/app/ml/artifacts
-      - ./data:/app/data
-
-  # Streamlit Dashboard
-  dashboard:
-    build:
-      context: .
-      dockerfile: Dockerfile.dashboard
-    environment:
-      API_BASE_URL: http://backend:8000
-      DASHBOARD_PORT: "8501"
-    ports:
-      - "8501:8501"
-    depends_on:
-      - backend
+      - ./data:/app/data:ro
+      - ./backend/artifacts:/app/backend/artifacts
 
 volumes:
-  pgdata:
+  bankshield_pgdata:

@@ -1,1 +1,0 @@
-"""BankShield Backend Application."""

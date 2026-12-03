@@ -1,0 +1,13 @@
+{
+  "totalIngestedRows": 6362620,
+  "validRows": 6362620,
+  "quarantinedRows": 0,
+  "schemaValid": true,
+  "nullValuesFound": 0,
+  "invalidTypeCount": 0,
+  "negativeAmountCount": 0,
+  "invalidStepCount": 0,
+  "negativeBalanceCount": 0,
+  "targetDatabase": "SQLite (Local Fallback)",
+  "loadedTransactions": 50000
+}
